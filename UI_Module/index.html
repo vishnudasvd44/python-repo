@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>TC Generator</title>
+    <style>
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px
+        }
+
+        /* new header layout to show profile icon on the left */
+        header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* changed: ensure perfect circle and no square edges */
+        .profile {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            /* optional: add a subtle border */
+            border: 2px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .card {
+            border: 1px solid #e1e1e1;
+            padding: 16px;
+            border-radius: 8px;
+            background: #fafafa
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 8px;
+            font-size: 14px
+        }
+
+        button {
+            padding: 10px 16px;
+            font-size: 14px
+        }
+
+        .result {
+            margin-top: 16px;
+            padding: 12px;
+            background: #fff;
+            border-radius: 6px;
+            border: 1px solid #ddd
+        }
+
+        /* make the paragraph inside the card blue */
+        .card p {
+            color: rgb(83, 43, 175);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <!-- Use Flask's static URL helper so the image is served from UI_Module/static/profile.png -->
+        <div>
+            <h1>AI Test Case Generator</h1>
+            <h2 style="color:#555;font-size:18px;margin-top:6px"> --> Developed by Vishnu</h2>
+            <img class="profile" src="{{ url_for('static', filename='profile.png') }}" alt="Profile">
+        </div>
+
+    </header>
+
+    <section class="card" style="margin-top:20px">
+        <p>Automatically generating test cases using AI based on the COA or Acceptance criteria specified in the mapped
+            work item.</p>
+
+        <form method="post">
+            <label for="user_input"><strong>Map your workitem here:</strong></label>
+            <textarea id="user_input" name="user_input" placeholder="Type your prompt here..."></textarea>
+            <div style="margin-top:8px">
+                <button type="submit">Add Workitem</button>
+            </div>
+        </form>
+
+        {% if submitted %}
+        <div class="result">
+            <strong>Submitted text:</strong>
+            <div>{{ submitted }}</div>
+        </div>
+        {% endif %}
+    </section>
+</body>
+
+</html>
